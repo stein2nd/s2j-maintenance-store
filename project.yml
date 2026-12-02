@@ -1,0 +1,86 @@
+name: s2j-maintenance-store
+options:
+  bundleIdPrefix: com.s2j
+  deploymentTarget:
+    macOS: "15.0"
+  developmentLanguage: en
+  usesTabs: false
+  indentWidth: 4
+  tabWidth: 4
+  xcodeVersion: "26.3"
+  projectFormat: xcode16_3
+
+targets:
+  S2JMaintenanceStore:
+    type: framework
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources/S2JMaintenanceStore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.S2JMaintenanceStore
+        PRODUCT_NAME: S2JMaintenanceStore
+        SWIFT_VERSION: "6.3"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited)"
+        DEVELOPMENT_LANGUAGE: en
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_IDENTITY: ""
+        SDKROOT: macosx
+        SUPPORTED_PLATFORMS: macosx
+        MACOSX_DEPLOYMENT_TARGET: "15.0"
+        DEFINES_MODULE: YES
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0.0"
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: -Onone
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+
+  S2JMaintenanceStoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Tests/S2JMaintenanceStoreTests
+    dependencies:
+      - target: S2JMaintenanceStore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.s2j.S2JMaintenanceStoreTests
+        PRODUCT_NAME: S2JMaintenanceStoreTests
+        SWIFT_VERSION: "6.3"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited)"
+        DEVELOPMENT_LANGUAGE: en
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_IDENTITY: ""
+        SDKROOT: macosx
+        SUPPORTED_PLATFORMS: macosx
+        MACOSX_DEPLOYMENT_TARGET: "15.0"
+        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.0.0"
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: -Onone
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+
+schemes:
+  S2JMaintenanceStore:
+    build:
+      targets:
+        S2JMaintenanceStore: all
+    test:
+      targets:
+        - S2JMaintenanceStoreTests
+    run:
+      config: Debug
+    archive:
+      config: Release

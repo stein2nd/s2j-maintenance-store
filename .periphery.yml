@@ -1,0 +1,6 @@
+project: s2j-maintenance-store.xcodeproj
+schemes:
+  - S2JMaintenanceStore
+retain_public: true
+retain_codable_properties: true
+disable_redundant_public_analysis: true

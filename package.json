@@ -1,0 +1,54 @@
+{
+  "name": "s2j-maintenance-store",
+  "version": "0.0.1",
+  "description": "Shared App Group JSON store for S2J maintenance snapshots (S2J CozyBrew, S2J CLI Manager, and friends).",
+  "keywords": [
+    "Swift",
+    "macOS",
+    "App Group",
+    "Maintenance"
+  ],
+  "homepage": "https://github.com/stein2nd/s2j-maintenance-store#readme",
+  "bugs": {
+    "url": "https://github.com/stein2nd/s2j-maintenance-store/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stein2nd/s2j-maintenance-store.git"
+  },
+  "license": "GPL-3.0-or-later",
+  "author": "Koutarou ISHIKAWA",
+  "type": "module",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "files": [
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint:docs": "s2j-docs-linter ./README.md ./CHANGELOG.md ./docs/*.md ./docs/**/*.md ./docs_mod/README.md",
+    "docs:heading-tags": "python3 scripts/apply-heading-tags.py",
+
+    "lint:swift": "npm run xcode:generate && npm run lint:swiftlint && npm run lint:swiftformat && npm run lint:periphery",
+    "lint:swiftlint": "swiftlint lint --strict Sources Tests Package.swift",
+    "lint:swiftformat": "swiftformat --lint .",
+    "lint:periphery": "xcodegen generate && periphery scan --strict",
+    "xcode:generate": "xcodegen generate",
+    "format:swift": "swiftformat .",
+    "lint:build": "xcodegen generate && xcodebuild build -project s2j-maintenance-store.xcodeproj -scheme S2JMaintenanceStore -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
+    "analyze:swift": "xcodegen generate && xcodebuild analyze -project s2j-maintenance-store.xcodeproj -scheme S2JMaintenanceStore -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
+    "test:local": "swift test --enable-code-coverage"
+  },
+  "devDependencies": {
+    "@s2j/docs-linter": "^1.0.38"
+  },
+  "allowScripts": {
+    "@s2j/docs-linter": true
+  },
+  "overrides": {
+    "glob": "^14.0.3",
+    "minimatch": "^11.0.4"
+  }
+}

@@ -42,7 +42,7 @@
     "test:local": "swift test --enable-code-coverage"
   },
   "devDependencies": {
-    "@s2j/docs-linter": "^1.0.38"
+    "@s2j/docs-linter": "^1.0.39"
   },
   "allowScripts": {
     "@s2j/docs-linter": true

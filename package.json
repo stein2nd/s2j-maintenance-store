@@ -1,6 +1,6 @@
 {
   "name": "s2j-maintenance-store",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Shared App Group JSON store for S2J maintenance snapshots (S2J CozyBrew, S2J CLI Manager, and friends).",
   "keywords": [
     "Swift",
@@ -38,11 +38,13 @@
     "xcode:generate": "xcodegen generate",
     "format:swift": "swiftformat .",
     "lint:build": "xcodegen generate && xcodebuild build -project s2j-maintenance-store.xcodeproj -scheme S2JMaintenanceStore -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
+    "build:release": "./scripts/build-release.sh",
+    "build:release:clean": "./scripts/build-release.sh --clean",
     "analyze:swift": "xcodegen generate && xcodebuild analyze -project s2j-maintenance-store.xcodeproj -scheme S2JMaintenanceStore -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
     "test:local": "swift test --enable-code-coverage"
   },
   "devDependencies": {
-    "@s2j/docs-linter": "^1.0.39"
+    "@s2j/docs-linter": "^1.0.40"
   },
   "allowScripts": {
     "@s2j/docs-linter": true

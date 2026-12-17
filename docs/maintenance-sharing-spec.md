@@ -1,7 +1,7 @@
 # S2J Maintenance Store — メンテナンス状態の共有 (`#22` vulns 軸を含む契約)
 
 > **状態:** **確定** (本リポ `docs/` を正本とする。CozyBrew にはミラーまたはリンクを残す)。GitHub [#21](https://github.com/stein2nd/s2j-cozy-brew/issues/21)。  
-> **関連:** [#22 `brew vulns`](brew-vulns-spec.md) — `slices.brew` に **初版から vulns フィールドを予約** し、手戻りを避ける。  
+> **関連:** [#22 `brew vulns`](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/brew-vulns-spec.md): `slices.brew` に **初版から vulns フィールドを予約** し、手戻りを避ける。  
 > **表記:** 製品名は本文 **CozyBrew** (タイトルの S2J CozyBrew と同義)。用語・実装順は [docs_mod/README.md](../docs_mod/README.md)。
 
 ### 方針確定 (#21) `{@maintenance-sharing-spec:s-h001}`
@@ -31,7 +31,7 @@
 | 区分 | 名称 | 備考 |
 | --- | --- | --- |
 | 概念 | **S2J Maintenance Store** | ユーザー向け説明、Issue 用 |
-| Swift Package / モジュール | **`S2JMaintenanceStore`** | 共有 SPM (将来 `s2j-maintenance-store` リポ) |
+| Swift Package / モジュール | **`S2JMaintenanceStore`** | 共有 SPM — リポジトリ [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) が正本 |
 | App Group ID (案) | `group.com.s2j.maintenance` | Store 名と独立でよい |
 | コンテナ内ディレクトリ (案) | `S2JMaintenance/` | `…/Group Containers/<App Group ID>/S2JMaintenance/` |
 | スナップショットファイル | `maintenance-snapshot.json` | ルートは `MaintenanceSnapshot`、中身は `slices.*` |
@@ -94,7 +94,7 @@ Swift の **SPI はコンパイル時の公開範囲** であり、**サンド�
 
 ### 1.5. 用語・表記 `{@maintenance-sharing-spec:s1-5}`
 
-[docs_mod/README.md の用語表](../docs_mod/README.md) と同一です。JSON のスライスキーは常に **小写** (`brew`, `npm`, `composer`)。ユーザー向けラベル **Composer** は UI のみ。
+[docs_mod/README.md の用語表](../docs_mod/README.md) と同一です。JSON のスライスキーは常に **小文字** (`brew`、`npm`、`composer`)。ユーザー向けラベル **Composer** は UI のみ。
 
 ---
 
@@ -105,7 +105,7 @@ Swift の **SPI はコンパイル時の公開範囲** であり、**サンド�
 ```
 <Group Containers>/<App Group ID>/
   S2JMaintenance/
-    maintenance-snapshot.json    # canonical 件数・鮮度・delta・fingerprints
+    maintenance-snapshot.json    # canonical 件数、鮮度、delta、fingerprints
     user-state.json              # ユーザー acknowledged baseline (両アプリ対等 R/W)
 ```
 
@@ -130,7 +130,7 @@ CozyBrew 未起動でも **最後に書かれたスナップショットが状�
 
 ### 2.4. 開発用ストア (Entitlement 未付与) `{@maintenance-sharing-spec:s2-4}`
 
-P1〜 P3で **App Group 前** に `MaintenanceSnapshotMerger` を検証するためのバックエンドです。**JSON スキーマ、merge 規則は本番と同一**。
+P1〜 P3で **App Group 前** に `MaintenanceSnapshotMerger` を検証するためのバックエンドです。**JSON スキーマ、merge 規則は本番と同一** です。
 
 | 項目 | 仕様 |
 | --- | --- |
@@ -205,10 +205,10 @@ P1〜 P3で **App Group 前** に `MaintenanceSnapshotMerger` を検証するた
 
 | 区分 | フィールド | 更新トリガー |
 | --- | --- | --- |
-| メタ | `generatedAt`、`previousGeneratedAt`、`brewVersion` | **1回の merge 成功**ごとに `generatedAt` / `previousGeneratedAt` を更新 (§5.3) |
+| メタ | `generatedAt`、`previousGeneratedAt`、`brewVersion` | **1回の merge 成功** ごとに `generatedAt` / `previousGeneratedAt` を更新 (§5.3) |
 | 件数 | `counts.*` | 今回触った軸のみ上書き。他軸の `counts` は **ディスク上の現値を維持** |
 | 鮮度 | `freshness.*At` | 今回触った軸のみ上書き |
-| 品質 | `complete.vulnsScan`、`capabilities.vulnsCommand` | vulns 軸 merge 時。[brew-vulns-spec.md §3.2](brew-vulns-spec.md) (brew CLI `complete` との対応) |
+| 品質 | `complete.vulnsScan`、`capabilities.vulnsCommand` | vulns 軸 merge 時。[brew-vulns-spec §3.2](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/brew-vulns-spec.md) (brew CLI `complete` との対応) |
 | 差分 | `delta.*` | 今回触った軸の delta のみ上書き。他軸の `delta` フィールドは **維持** |
 | 指紋 | `fingerprints.*` | 今回触った軸のみ上書き。形式は §4 |
 
@@ -261,8 +261,8 @@ friend アプリが **対等** に R/W する acknowledged baseline。スナッ�
 
 | 段階 | 置き場 |
 | --- | --- |
-| P0〜 P2 | `CozyBrewCore` 内 `@_spi(S2JFriend)` (暫定。または `Maintenance/` サブフォルダー) |
-| P4以降 | 共有 SPM **`S2JMaintenanceStore`** に集約 (App Group パス、decode、Merger、SPI) |
+| P0〜 P2 (履歴) | CozyBrew 内暫定実装 (切り出し前) |
+| **P4以降 (現行)** | 共有 SPM **`S2JMaintenanceStore`** — [s2j-maintenance-store](https://github.com/stein2nd/s2j-maintenance-store) (`App Group` パス、decode、Merger、SPI) |
 
 | 軸 | 入力 (canonical) | 格納形式 |
 | --- | --- | --- |
@@ -310,7 +310,7 @@ friend アプリが **対等** に R/W する acknowledged baseline。スナッ�
 
 | 状況 | 方針 |
 | --- | --- |
-| 異なるスライス (brew vs npm) が同時 merge | **単一ファイル**のため競合しうる。Merger は **プロセス間ファイルロック** (`flock` 等) で read-modify-write を直列化 |
+| 異なるスライス (brew vs npm) が同時 merge | **単一ファイル** のため競合しうる。Merger は **プロセス間ファイルロック** (`flock` 等) で read-modify-write を直列化 |
 | 同一スライス・異なる軸 (例: outdated と vulns) | 同上。ロック区間内で最新 JSON を読み、各軸 merge は順次実行 |
 | `user-state.json` と `maintenance-snapshot.json` | 別ファイル。それぞれ Merger / UserState API が独自にロック |
 | 失敗時 | ロック取得タイムアウトは呼び出し元にエラー。ディスク上の最後の成功スナップショットを正とする |
@@ -359,7 +359,7 @@ flowchart TB
 | --- | --- | --- |
 | Homebrew Outdated | `slices.brew.counts.outdated*` + `slices.brew.freshness.outdatedAt` | 独立行 |
 | Homebrew Warnings | `slices.brew.counts.doctorWarnings` | doctor ≠ CVE |
-| Homebrew Security | `slices.brew` の vulns 件数・`complete.vulnsScan` | **`#22` 実装後のみ** |
+| Homebrew Security | `slices.brew` の vulns 件数、`complete.vulnsScan` | **`#22` 実装後のみ** |
 | `npm` / `Composer` | `slices.npm` / `slices.composer` (未実装時は null) | Homebrew と **合算しない** |
 
 `delta.vulnerableFormulaeAdded` 等 (`brew` スライス内) で「新規」ハイライト (canonical)。staleness プローブ結果は **「推定」** ラベル ([S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) 側仕様)。
@@ -391,13 +391,14 @@ Issue `#21` チェックリストとの対応:
 | --- | --- |
 | ドキュメント | 本ファイル §2–§7 (正本 `docs/maintenance-sharing-spec.md`) |
 | CozyBrew 実装 | §5 (`brew` スライス Merger)、§4 (SPI)、Refresh フック |
-| `#22` 連携 | §3 (`slices.brew`)、[brew-vulns-spec.md §3–§6](brew-vulns-spec.md) |
+| `#22` 連携 | §3 (`slices.brew`)、[brew-vulns-spec §3–§6](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/brew-vulns-spec.md) |
 | 非目標 | [S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) staleness 実装、iCloud |
 
 ---
 
 ## 10. 参照 `{@maintenance-sharing-spec:s10}`
 
-* [#22 仕様](brew-vulns-spec.md)
-* 現行 `BrewEnvironmentSnapshot` — **「環境」画面専用** であり、本スナップショットとは別物 (混同禁止)
-* `NotificationCenter` `cozyBrewNavigateToWarnings` — 同一プロセス UI のみ。本契約の外部 API ではない
+* [#22 仕様](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/brew-vulns-spec.md) (CozyBrew 正本)
+* リポ開発、CI: [SPEC_CICD.md](./SPEC_CICD.md)、索引 [specs.md](./specs.md)
+* 現行 `BrewEnvironmentSnapshot`: **「環境」画面専用** であり、本スナップショットとは別物 (混同禁止)
+* `NotificationCenter` `cozyBrewNavigateToWarnings`: 同一プロセス UI のみ。本契約の外部 API ではない

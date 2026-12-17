@@ -4,6 +4,28 @@
 
 ## unreleased
 
+## v0.0.3: 2026-12-17
+
+### Fixed
+
+* `.swift-version` を `6.0` → `6.3` に更新 (`Package.swift` / `.swiftformat` と一致。`swiftly` + Periphery で `lint:periphery` が落ちる問題。`docs/SPEC_CICD.md` に swiftly 注記)
+* `scripts/swift-deps.sh`: 外部 `.package` なしのとき `swift:ncu` が `Package.resolved` 不足で終了コード **1** になる問題を解消
+
+### Added
+
+* `docs/status.md`: 実装状況の入口 ([S2J About Window](https://github.com/stein2nd/s2j-about-window) / [S2J Source List](https://github.com/stein2nd/s2j-source-list) 同型)
+* `.github/workflows/swift-quality.yml`: ジョブ `lint-swift` (`version-check` なし。[S2J About Window](https://github.com/stein2nd/s2j-about-window) 横展開)
+* `scripts/swift-deps.sh` と `npm run swift:ncu` / `swift:ncu:update` / `swift:install` (他 S2J リポと同一実装。外部 `.package` なしでも `install` 可)
+
+### Changed
+
+* `docs/SPEC_CICD.md` / `README.md`: `swift-deps.sh` の「外部 `.package` なし」時の `swift:ncu` / `install` 挙動を明記
+* `scripts/swift-deps.sh`: 他 S2J リポと同一実装に更新
+* `README.md`: [S2J About Window](https://github.com/stein2nd/s2j-about-window) / [S2J Source List](https://github.com/stein2nd/s2j-source-list) 同型の見出し構成 (Description / Installation / API Reference / Contributing 等)、`SPEC_CICD` 誘導、`swift:ncu*` 注記
+* `docs/maintenance-sharing-spec.md`: リポ正本化 (§1.1 / §4)、brew-vulns リンク、CI 参照
+* `docs/SPEC_CICD.md` / `docs/specs.md` / `docs_mod/README.md`: 新規 (CI、XcodeGen、消費側 pin)
+* 兄弟リポ `dependency_updates.md`: Store タグ / `SPEC_CICD` へのリンク (CozyBrew / CLI Manager)
+
 ## v0.0.2: 2026-12-16
 
 ### Added
@@ -40,4 +62,4 @@
 
 ### Changed
 
-* `.gitignore` を拡張 (Dropbox 競合コピー、`build/`、`node_modules`、ローカル workspace など)。
+* `.gitignore` をエクステンション (Dropbox 競合コピー、`build/`、`node_modules`、ローカル workspace など)。

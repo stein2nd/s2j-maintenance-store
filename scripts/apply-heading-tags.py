@@ -21,6 +21,9 @@ MANUAL_SUFFIXES = frozenset({"heading-tags", "heading-tags-anchors", "quick-ref"
 
 TARGETS = [
     "docs/maintenance-sharing-spec.md",
+    "docs/SPEC_CICD.md",
+    "docs/specs.md",
+    "docs/status.md",
 ]
 
 

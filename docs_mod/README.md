@@ -5,7 +5,7 @@
 | トピック | 正本 |
 | --- | --- |
 | メンテナンス JSON / Merger / SPI | [maintenance-sharing-spec.md](../docs/maintenance-sharing-spec.md) |
-| CI / npm / XcodeGen | [SPEC_CICD.md](../docs/SPEC_CICD.md) |
+| CI / npm / XcodeGen / リリース手順 | [SPEC_CICD.md](../docs/SPEC_CICD.md) (§1–§8) |
 | 仕様一覧 | [specs.md](../docs/specs.md) |
 | 実装状況 | [status.md](../docs/status.md) |
 

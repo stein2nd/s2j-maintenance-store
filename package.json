@@ -1,6 +1,6 @@
 {
   "name": "s2j-maintenance-store",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Shared App Group JSON store for S2J maintenance snapshots (S2J CozyBrew, S2J CLI Manager, and friends).",
   "keywords": [
     "Swift",
@@ -35,17 +35,32 @@
     "lint:swiftlint": "swiftlint lint --strict Sources Tests Package.swift",
     "lint:swiftformat": "swiftformat --lint .",
     "lint:periphery": "./scripts/lint-periphery.sh",
+    "version:check": "node ./scripts/sync-package-version.mjs --check",
+    "version:sync": "node ./scripts/sync-package-version.mjs && npm run xcode:generate",
+    "version:bump-build": "node ./scripts/sync-package-version.mjs --bump-build && npm run xcode:generate",
+    "release:after-spm-update": "./scripts/release-milestones.sh after-spm-update",
+    "release:before-release-build": "./scripts/release-milestones.sh before-release-build",
+    "release:after-release-build": "./scripts/release-milestones.sh after-release-build",
+    "release:refresh-xcodeproj": "./scripts/refresh-committed-xcodeproj.sh",
+    "release:check-commit-paths": "./scripts/check-release-working-tree.sh --suggest",
+    "release:before-tag-push": "./scripts/release-milestones.sh before-tag-push",
+    "release:build-distribution": "./scripts/release-milestones.sh build-distribution",
+    "swift:pin-diff": "./scripts/spm-pin-diff.sh",
     "xcode:generate": "xcodegen generate",
     "format:swift": "swiftformat .",
-    "lint:build": "xcodegen generate && xcodebuild build -project s2j-maintenance-store.xcodeproj -scheme S2JMaintenanceStore -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
     "build:release": "./scripts/build-release.sh",
     "build:release:clean": "./scripts/build-release.sh --clean",
-    "analyze:swift": "xcodegen generate && xcodebuild analyze -project s2j-maintenance-store.xcodeproj -scheme S2JMaintenanceStore -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
-    "test:local": "swift test --enable-code-coverage",
 
+    "lint:build": "xcodegen generate && xcodebuild build -project s2j-maintenance-store.xcodeproj -scheme S2JMaintenanceStore -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
+    "analyze:swift": "xcodegen generate && xcodebuild analyze -project s2j-maintenance-store.xcodeproj -scheme S2JMaintenanceStore -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO",
     "swift:ncu": "./scripts/swift-deps.sh check",
     "swift:ncu:update": "./scripts/swift-deps.sh update",
-    "swift:install": "./scripts/swift-deps.sh install"
+    "swift:install": "./scripts/swift-deps.sh install",
+    "swift:update": "swift package update",
+    "swift:resolve": "swift package resolve",
+    "swift:show-deps": "swift package show-dependencies",
+
+    "test:local": "swift test --enable-code-coverage"
   },
   "devDependencies": {
     "@s2j/docs-linter": "^1.0.40"

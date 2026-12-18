@@ -2,8 +2,8 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-18 |
-| リリース (`package.json` / タグ) | **0.0.4** (`v0.0.4`) |
+| 最終更新 | 2026-12-18 (リリースマイルストーン反映) |
+| リリース (`package.json` / タグ) | **0.0.5** (`v0.0.5`) |
 | 最小 OS | macOS **15.0** (`Package.swift`) |
 | モジュール | `S2JMaintenanceStore` |
 
@@ -33,7 +33,7 @@
 | 索引 | [specs.md](./specs.md) |
 | CI / npm / XcodeGen | [SPEC_CICD.md](./SPEC_CICD.md) |
 | P0– P5と本リポの位置付け | [docs_mod/README.md](../docs_mod/README.md) |
-| 消費側 pin 運用 | [SPEC_CICD.md §6](./SPEC_CICD.md)、[Cozy Brew dependency_updates](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) |
+| 消費側 pin / Store タグ手順 | [SPEC_CICD.md §6–§7](./SPEC_CICD.md)、[Cozy Brew dependency_updates](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) |
 
 **運用:** マイルストーン完了のたびに **最終更新** と下表を見直し、契約変更は `maintenance-sharing-spec.md` を先に更新する。
 
@@ -46,12 +46,12 @@
 | 仕様 (`docs/`) | 確定 | 100 | [§仕様・ドキュメント](#status-spec-docs) (7/7) |
 | コア Store (Must) | 実装済み | 100 | [§コア](#status-core) (7/7) |
 | ユニットテスト | 実装済み | 100 | [§テスト](#status-tests) (3/3) |
-| CI / 開発ツール | 実装済み | 100 | [§CI・品質](#status-quality) (8/8) |
+| CI / 開発ツール | 実装済み | 100 | [§CI・品質](#status-s-ci) (12/12) |
 | Friend 消費 (運用) | 実装済み | 100 | [§消費側](#status-consumers) (2/2) |
 
 **Must 範囲 (上表の先頭3行):** **100%** — SPM ライブラリとして friend アプリに組込み可能な水準。
 
-**全体:** チェックリスト **27項目中27項目** = **100%** (下記)。
+**全体:** チェックリスト **31項目中31項目** = **100%** (下記)。
 
 ## 100% 完了条件チェックリスト `{@status:s100}`
 
@@ -96,6 +96,10 @@
 * [x] `npm run lint:build`
 * [x] `npm run build:release` / `scripts/build-release.sh`
 * [x] `npm run swift:ncu` / `swift:install` (外部依存なしでも `check` は終了コード **0**)
+* [x] `scripts/lint-periphery.sh` — Periphery の Xcode toolchain 固定
+* [x] `npm run version:sync` / `version:check` — [`sync-package-version.mjs`](../scripts/sync-package-version.mjs)
+* [x] `npm run release:*` — [`release-milestones.sh`](../scripts/release-milestones.sh) (Ack / `upload-github-release` なし)
+* [x] `npm run swift:pin-diff` と `swift:update` / `swift:resolve` / `swift:show-deps`
 * [x] `.swift-version` **6.3** (`Package.swift` / Periphery と一致)
 
 ### Friend 消費 (運用) `{@status:s-friend}`
@@ -126,9 +130,9 @@
 | Merger / SPI / パス / fingerprint | 100% | `Sources/S2JMaintenanceStore/` |
 | ユニットテスト | 100% | Merger + Paths バックエンド |
 | CI/CD (3ワークフロー) | 100% | iOS / Snapshot ワークフローなし |
-| 開発ツール | 100% | `lint:swift`、`build:release`、`swift:ncu*` |
+| 開発ツール | 100% | `lint:periphery.sh`、`release:*`、`version:sync`、`swift:ncu*` |
 | Friend 統合 | 100% | CozyBrew / CLI Manager (各リポで pin) |
-| **全体 (概算)** | **100%** | チェックリスト **27/27** |
+| **全体 (概算)** | **100%** | チェックリスト **31/31** |
 
 ## 機能スナップショット `{@status:s-h014}`
 
@@ -150,6 +154,7 @@
 | --- | --- |
 | v0.0.1 | CozyBrew から切り出し、CI、契約ドキュメント |
 | v0.0.2 | `build:release*`、`project.yml` (`defaultConfig: Release`)、タグリリース |
+| v0.0.5 | `release-milestones.sh`、`sync-package-version.mjs`、`spm-pin-diff` 横展開 |
 | v0.0.4 | `scripts/lint-periphery.sh`、`lint:periphery` の Xcode toolchain 固定 |
 | v0.0.3 | `swift-quality.yml`、`swift-deps.sh`、`docs/status` / `SPEC_CICD`、`README` 兄弟リポ同型 |
 
@@ -161,5 +166,5 @@
 
 | 優先 | 項目 | 参照 |
 | --- | --- | --- |
-| — | 契約変更時は本リポ `maintenance-sharing-spec.md` を先に更新し、CHANGELOG → タグ → friend の pin | [SPEC_CICD.md §6](./SPEC_CICD.md) |
+| — | 契約変更時は本リポ `maintenance-sharing-spec.md` を先に更新し、CHANGELOG → タグ → friend の pin | [SPEC_CICD.md §6–§7](./SPEC_CICD.md) |
 | 低 | G1中期スライス型の Store 集約 | CLI Manager [decision](https://github.com/stein2nd/s2j-cli-manager/blob/main/docs/maintenance-store-npm-composer-decision.md) |

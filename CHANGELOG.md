@@ -4,6 +4,19 @@
 
 ## unreleased
 
+## v0.0.5: 2026-12-18
+
+### Added
+
+* リリース・バージョン同期 (Cozy Brew / Source List 横展開): [`release-milestones.sh`](scripts/release-milestones.sh)、[`release-commit-lib.sh`](scripts/release-commit-lib.sh)、[`check-release-working-tree.sh`](scripts/check-release-working-tree.sh)、[`refresh-committed-xcodeproj.sh`](scripts/refresh-committed-xcodeproj.sh)、[`spm-pin-diff.sh`](scripts/spm-pin-diff.sh)、[`sync-package-version.mjs`](scripts/sync-package-version.mjs) (`ack` / GitHub `.app` upload なし)
+* `package.json`: `version:check` / `version:sync` / `version:bump-build`、`release:after-spm-update` 他 `release:*`、`swift:pin-diff`、`swift:update` / `swift:resolve` / `swift:show-deps`
+
+### Changed
+
+* [`build-release.sh`](scripts/build-release.sh): Release 成功後に `refresh-committed-xcodeproj.sh` で `xcodegen` 正規化
+* 仕様: [`docs/SPEC_CICD.md`](docs/SPEC_CICD.md) **§6** リリース、**§7** 消費側 pin、**§8** スクリプト一覧、[`docs/status.md`](docs/status.md) チェックリスト、`maintenance-sharing-spec` §10、[`docs_mod/README.md`](docs_mod/README.md)
+* [`README.md`](README.md): Contributing に `version:sync` / `release:before-tag-push`、タグ手順は SPEC §6
+
 ## v0.0.4: 2026-12-18
 
 ### Fixed

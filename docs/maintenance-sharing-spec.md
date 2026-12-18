@@ -399,6 +399,6 @@ Issue `#21` チェックリストとの対応:
 ## 10. 参照 `{@maintenance-sharing-spec:s10}`
 
 * [#22 仕様](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/brew-vulns-spec.md) (CozyBrew 正本)
-* リポ開発、CI: [SPEC_CICD.md](./SPEC_CICD.md)、索引 [specs.md](./specs.md)
+* リポ開発、CI、タグ付け: [SPEC_CICD.md](./SPEC_CICD.md) (ワークフロー §1、リリース §6、消費側 pin §7)、索引 [specs.md](./specs.md)
 * 現行 `BrewEnvironmentSnapshot`: **「環境」画面専用** であり、本スナップショットとは別物 (混同禁止)
 * `NotificationCenter` `cozyBrewNavigateToWarnings`: 同一プロセス UI のみ。本契約の外部 API ではない

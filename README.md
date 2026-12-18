@@ -91,8 +91,8 @@ Add the following to `Package.swift`. In the friend application, it is common pr
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/stein2nd/s2j-maintenance-store.git", from: "0.0.4"),
-    // Or a revision pin (e.g., a commit with the tag v0.0.4; see CHANGELOG / GitHub Releases)
+    .package(url: "https://github.com/stein2nd/s2j-maintenance-store.git", from: "0.0.5"),
+    // Or a revision pin (e.g., a commit with the tag v0.0.5; see CHANGELOG / GitHub Releases)
 ],
 targets: [
     .target(
@@ -306,7 +306,7 @@ We welcome your contributions. Please follow these steps:
 * 仕様変更は [docs/maintenance-sharing-spec.md](docs/maintenance-sharing-spec.md) を正本として `docs/` と [docs/status.md](docs/status.md) を同期してください。
 * Markdown は `npm run lint:docs`、見出しタグは `npm run docs:heading-tags` で確認できます。
 * `.xcodeproj` はリポジトリに含めません。`npm run xcode:generate` で `project.yml` から生成します ([S2J Source List](https://github.com/stein2nd/s2j-source-list) と同様)。
-* CI、npm スクリプトの正本は [docs/SPEC_CICD.md](docs/SPEC_CICD.md) です。[S2J About Window](https://github.com/stein2nd/s2j-about-window) / [S2J Source List](https://github.com/stein2nd/s2j-source-list) と同型の開発コマンド (`build:release*`、`swift:ncu*` 等) を共有しています。本リポは外部 `.package` がないため `swift:ncu` は終了コード **0** (`Package.resolved` 不要)。
+* CI、npm スクリプトの正本は [docs/SPEC_CICD.md](docs/SPEC_CICD.md) です。[S2J About Window](https://github.com/stein2nd/s2j-about-window) / [S2J Source List](https://github.com/stein2nd/s2j-source-list) / [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) と同型の開発コマンド (`build:release*`、`swift:ncu*`、`version:sync`、`release:*` 等) を共有しています。本リポは外部 `.package` がないため `swift:ncu` は終了コード **0** (`Package.resolved` 不要)。タグ付け手順は SPEC_CICD **§6**。
 
 ### Running Tests Locally
 
@@ -336,6 +336,8 @@ npm run build:release       # Release Framework → build/DerivedData
 npm run build:release:clean
 npm run swift:ncu           # “exit 0” even without an external .package
 npm run swift:install
+npm run version:sync        # package.json version → project.yml
+npm run release:before-tag-push   # タグ前ゲート (CHANGELOG 追記後)
 ```
 
 <!-- 

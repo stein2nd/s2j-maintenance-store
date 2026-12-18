@@ -91,8 +91,8 @@ Add the following to `Package.swift`. In the friend application, it is common pr
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/stein2nd/s2j-maintenance-store.git", from: "0.0.5"),
-    // Or a revision pin (e.g., a commit with the tag v0.0.5; see CHANGELOG / GitHub Releases)
+    .package(url: "https://github.com/stein2nd/s2j-maintenance-store.git", from: "0.0.6"),
+    // Or a revision pin (e.g., a commit with the tag v0.0.6; see CHANGELOG / GitHub Releases)
 ],
 targets: [
     .target(
@@ -334,8 +334,9 @@ npm run lint:swift          # xcodegen / SwiftLint / SwiftFormat / Periphery
 npm run lint:build          # Verify the build using Xcode's default DerivedData
 npm run build:release       # Release Framework → build/DerivedData
 npm run build:release:clean
-npm run swift:ncu           # “exit 0” even without an external .package
+npm run swift:ncu           # exit 0 in this repo (no external .package); see SPEC_CICD §4
 npm run swift:install
+npm run swift:pin-diff      # Package.resolved pin diff (friend apps; optional here)
 npm run version:sync        # package.json version → project.yml
 npm run release:before-tag-push   # タグ前ゲート (CHANGELOG 追記後)
 ```
@@ -346,7 +347,7 @@ If the `.build` directory is locked, consider running `SWIFT_DEPS_SKIP_RESET=1 n
  -->
 
 `scripts/build-release.sh` の成果物: `build/DerivedData/Build/Products/Release/S2JMaintenanceStore.framework`。
-`.build` ロック時は `SWIFT_DEPS_SKIP_RESET=1 npm run swift:install` を検討してください。
+`.build` ロック時は `SWIFT_DEPS_SKIP_RESET=1 npm run swift:install` を検討してください。S2J 共通の SPM 手順 (`v` 付き Git tag、`main` 追従時の `latest tag` 表示) は [Cozy Brew `dependency_updates.md` § SPM](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) が正本です。
 
 ## Contributors & Developers
 

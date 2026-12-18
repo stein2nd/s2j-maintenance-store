@@ -61,9 +61,16 @@
 | `swift:ncu:update` | `from:` バンプ (該当時) + クリーン resolve |
 | `swift:install` | ロックの入れ直し、`Package.resolved` → Xcode workspace 同期 |
 
+**実装メモ** ([`swift-deps.sh`](../scripts/swift-deps.sh)、正本の詳細は [Cozy Brew dependency_updates § SPM](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md)):
+
+* `swift package` は `env -u TOOLCHAINS xcrun swift` (`swift_pkg`)。`.build` 使用中は `reset` をスキップし、`SWIFT_DEPS_SKIP_RESET` / `SWIFT_DEPS_VERBOSE` あり。
+* **`check`:** `branch: main` は pin revision と `main` 先頭を比較。**`latest tag:`** 行は SemVer Git タグの参考表示 (`v2.0.31` / `2.0.31` の **`v?` 付きパターン**両対応。S2J リポは tag を **`v` 付き**で統一)。`✓` / `↑` どちらでも tag 行を出す。表示例: [Cozy Brew dependency_updates §swift:ncu 表示例](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md#swiftncu-の表示例-branch-main)
+* **`update`:** `from:` 依存のみ manifest を更新。最新 tag は **先頭 `X.Y.Z` で semver 比較**し、`Package.swift` には **`v` を除いた** `from: "X.Y.Z"` を書く (`branch:` は manifest 変更なしのまま install)。
+* **Xcode 同期:** ルート `Package.resolved` を `project.yml` の `name` から求めた `*.xcodeproj/.../swiftpm/Package.resolved` にコピー (未生成時はスキップ)。
+
 **本リポの `Package.swift`:** 外部 `.package` **なし**。SPM は **`Package.resolved` を生成しない** ため、`swift:ncu` (`check`) は「依存なし」で終了コード **0**、`swift:install` は完了メッセージのみ (失敗扱いにしない)。
 
-**他 S2J リポ共通:** `.package` 依存があるのにロック未生成のときだけ、従来どおり `install` を促して終了コード **1** ([Cozy Brew dependency_updates § SPM](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) の `check` / `install` 節)。
+**他 S2J リポ共通:** `.package` 依存があるのにロック未生成のときだけ、従来どおり `install` を促して終了コード **1** (上記 dependency_updates の `check` / `install` 節)。
 
 ## 5. `project.yml` (XcodeGen) `{@spec_cicd:s5}`
 
@@ -95,9 +102,9 @@
 
 ## 7. 消費側 SPM pin `{@spec_cicd:s7}`
 
-Friend アプリケーション ([S2J CozyBrew](https://github.com/stein2nd/s2j-cozy-brew)、[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) は `Package.swift` / `project.yml` で **`branch: main`** を宣言し、確定 revision は **`Package.resolved` をコミット** してそろえます。
+Friend アプリケーション ([S2J CozyBrew](https://github.com/stein2nd/s2j-cozy-brew)、[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) は `Package.swift` / `project.yml` で **`branch: main`** を宣言し、確定 revision は **`Package.resolved` をコミット** してそろえます。取り込み手順・`swift:ncu` の見方 (`latest tag` は **`v0.0.x` 形式**の参考表示、更新判定は `main` revision) は各 friend アプリケーションの [dependency_updates.md](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) を正本とします。
 
-Store のタグ付きリリース (例: **`v0.0.5`**) は CHANGELOG と GitHub Releases を参照し、取り込み後は両アプリケーションでビルド・スモークします。Merger / Periphery の正本テストは本リポの `lint:swift` / `Tests/` です。
+Store のタグ付きリリース (例: **`v0.0.6`**) は CHANGELOG と GitHub Releases を参照し、friend では `swift package update s2j-maintenance-store` 後に `Package.resolved` をコミットしてビルド・スモークします。Merger / Periphery の正本テストは本リポの `lint:swift` / `Tests/` です。
 
 ## 8. 補助スクリプト `{@spec_cicd:s8}`
 

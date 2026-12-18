@@ -4,6 +4,17 @@
 
 ## unreleased
 
+## v0.0.6: 2026-12-18
+
+### Fixed
+
+* [`scripts/swift-deps.sh`](scripts/swift-deps.sh): S2J の **`v` 付き Git tag** (`v?X.Y.Z`) を最新 SemVer として扱い、`swift:ncu:update` の `from:` には **`v` なし** `X.Y.Z` を書き込む
+
+### Changed
+
+* [`scripts/swift-deps.sh`](scripts/swift-deps.sh): `check` で tag を **3段 SemVer** ソート。`branch: main` でも **`latest tag`** 参考行を表示 (兄弟リポと同一実装)
+* ドキュメント: [`docs/SPEC_CICD.md`](docs/SPEC_CICD.md) §4、§7、[`docs/status.md`](docs/status.md)、[`docs/specs.md`](docs/specs.md)、[`README.md`](README.md) (`swift:pin-diff` 等)、[`docs_mod/README.md`](docs_mod/README.md) — SPM / friend pin (詳細正本は [Cozy Brew dependency_updates § SPM](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md))
+
 ## v0.0.5: 2026-12-18
 
 ### Added

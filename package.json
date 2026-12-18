@@ -1,6 +1,6 @@
 {
   "name": "s2j-maintenance-store",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Shared App Group JSON store for S2J maintenance snapshots (S2J CozyBrew, S2J CLI Manager, and friends).",
   "keywords": [
     "Swift",

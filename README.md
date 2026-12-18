@@ -91,8 +91,8 @@ Add the following to `Package.swift`. In the friend application, it is common pr
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/stein2nd/s2j-maintenance-store.git", from: "0.0.3"),
-    // Or a revision pin (e.g., a commit with the tag v0.0.3; see CHANGELOG / GitHub Releases)
+    .package(url: "https://github.com/stein2nd/s2j-maintenance-store.git", from: "0.0.4"),
+    // Or a revision pin (e.g., a commit with the tag v0.0.4; see CHANGELOG / GitHub Releases)
 ],
 targets: [
     .target(

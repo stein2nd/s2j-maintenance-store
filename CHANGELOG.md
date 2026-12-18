@@ -4,6 +4,22 @@
 
 ## unreleased
 
+## v0.0.4: 2026-12-18
+
+### Fixed
+
+* `lint:periphery`: swiftly の PATH 優先で `.swift-version` と衝突し失敗しうる問題を、Xcode toolchain / IndexStore 固定の [`scripts/lint-periphery.sh`](scripts/lint-periphery.sh) に寄せて解消 (CI `swift-quality.yml` と同趣旨)
+
+### Added
+
+* `scripts/lint-periphery.sh`: `env -u TOOLCHAINS` + `DEVELOPER_DIR` / `DYLD_LIBRARY_PATH` で Periphery を実行
+
+### Changed
+
+* `package.json`: `lint:periphery` を `xcodegen && periphery` 直たたきから上記スクリプト経由に変更 (`lint:swift` 内の `xcodegen` は従来どおり)
+* `docs/SPEC_CICD.md`: Periphery 正本、Xcode / swiftly / ローカル PATH の運用注記 (Cozy Brew `dependency_updates.md` Periphery 節に準拠)
+* `README.md`: SPM 例コメントを英語に統一 (インストール節)
+
 ## v0.0.3: 2026-12-17
 
 ### Fixed

@@ -27,7 +27,7 @@
 | `npm run swift:ncu` / `swift:ncu:update` / `swift:install` | §4 |
 | `npm run test:local` | `swift test --enable-code-coverage` |
 
-`.swift-version` は `Package.swift` の `swift-tools-version: 6.3` とそろえます。`swiftly` を使う場合は同じ6.3を `swiftly install` / `swiftly use` で選択してください (Periphery は `swift -version` を読むため、未インストールの番号だと `lint:periphery` が落ちます)。Xcode 正本は `xcode-select` を Developer に向け、`TOOLCHAINS` の単体 toolchain と混在させません ([`scripts/swift-deps.sh`](../scripts/swift-deps.sh) と同趣旨)。
+`.swift-version` は `Package.swift` の `swift-tools-version: 6.3` とそろえます。`npm run lint:periphery` は [**`scripts/lint-periphery.sh`**](../scripts/lint-periphery.sh) 経由で Xcode toolchain と IndexStore を固定し、swiftly の PATH 優先に左右されません (Store が Periphery 正本。CI `swift-quality.yml` と同型)。コンパイラの正本は **Xcode** (`xcode-select` / `xcrun`)。SPM は [`scripts/swift-deps.sh`](../scripts/swift-deps.sh) の `env -u TOOLCHAINS xcrun swift`。ローカルシェルは [S2J Cozy Brew `dependency_updates.md`](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/dependency_updates.md) Periphery 節と同様に `.zprofile` → `.zshrc` でそろえ、Xcode toolchain を PATH 先頭に。**リポ内の `swiftly use` は `.swift-version` を書き換える** ので、グローバルデフォルトは `cd ~` で変更してください。
 
 `.xcodeproj` は Git 管理外です。`project.yml` から `npm run xcode:generate` で生成します。
 
@@ -72,7 +72,7 @@
 
 Friend アプリケーション ([S2J CozyBrew](https://github.com/stein2nd/s2j-cozy-brew)、[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager)) は `Package.swift` / `project.yml` で **`branch: main`** を宣言し、確定 revision は **`Package.resolved` をコミット** してそろえます。
 
-Store のタグ付きリリース (例: **`v0.0.3`**) は CHANGELOG と GitHub Releases を参照し、取り込み後は両アプリケーションでビルド・スモークします。Merger / Periphery の正本テストは本リポの `lint:swift` / `Tests/` です。
+Store のタグ付きリリース (例: **`v0.0.4`**) は CHANGELOG と GitHub Releases を参照し、取り込み後は両アプリケーションでビルド・スモークします。Merger / Periphery の正本テストは本リポの `lint:swift` / `Tests/` です。
 
 ## 7. 関連 `{@spec_cicd:s7}`
 

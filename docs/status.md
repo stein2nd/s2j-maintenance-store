@@ -2,8 +2,8 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 最終更新 | 2026-12-17 |
-| リリース (`package.json` / タグ) | **0.0.3** (`v0.0.3`) |
+| 最終更新 | 2026-12-18 |
+| リリース (`package.json` / タグ) | **0.0.4** (`v0.0.4`) |
 | 最小 OS | macOS **15.0** (`Package.swift`) |
 | モジュール | `S2JMaintenanceStore` |
 
@@ -150,6 +150,7 @@
 | --- | --- |
 | v0.0.1 | CozyBrew から切り出し、CI、契約ドキュメント |
 | v0.0.2 | `build:release*`、`project.yml` (`defaultConfig: Release`)、タグリリース |
+| v0.0.4 | `scripts/lint-periphery.sh`、`lint:periphery` の Xcode toolchain 固定 |
 | v0.0.3 | `swift-quality.yml`、`swift-deps.sh`、`docs/status` / `SPEC_CICD`、`README` 兄弟リポ同型 |
 
 ---

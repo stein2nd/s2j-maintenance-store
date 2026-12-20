@@ -4,6 +4,21 @@
 
 ## unreleased
 
+## v0.0.8: 2026-12-20
+
+### Added
+
+* [`scripts/sync-package-lock-version.mjs`](scripts/sync-package-lock-version.mjs): `package-lock.json` ルートのバージョンを `package.json` の `version` に追随 (Syft / Ack 向け)
+
+### Changed
+
+* [`scripts/sync-package-version.mjs`](scripts/sync-package-version.mjs): `version:sync` / `version:check` から上記 lock 同期を呼び出し
+* [`docs/SPEC_CICD.md`](docs/SPEC_CICD.md): **§6** `version:*` の説明に `package-lock.json` を追記
+
+### Fixed
+
+* `v0.0.7` タグ後も `package-lock.json` のルートバージョンが **0.0.6** のまま残りうる問題 (次回 `version:sync` で **0.0.8** にそろえる)
+
 ## v0.0.7: 2026-12-20
 
 ### Added

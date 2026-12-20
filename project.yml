@@ -41,7 +41,7 @@ targets:
         MACOSX_DEPLOYMENT_TARGET: "15.0"
         DEFINES_MODULE: YES
         CURRENT_PROJECT_VERSION: "1"
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.0.7"
       configs:
         Debug:
           SWIFT_OPTIMIZATION_LEVEL: -Onone
@@ -72,7 +72,7 @@ targets:
         SUPPORTED_PLATFORMS: macosx
         MACOSX_DEPLOYMENT_TARGET: "15.0"
         CURRENT_PROJECT_VERSION: "1"
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.0.7"
       configs:
         Debug:
           SWIFT_OPTIMIZATION_LEVEL: -Onone

@@ -4,6 +4,17 @@
 
 ## unreleased
 
+## v0.0.7: 2026-12-20
+
+### Added
+
+* [`scripts/build-index-for-periphery.sh`](scripts/build-index-for-periphery.sh): Periphery 用 Index Store を `xcodebuild` で生成 (Cozy Brew 横展開)
+* `package.json`: `lint:build-index-for-periphery`、`lint:swift` 内で Periphery 前に実行
+
+### Changed
+
+* [LICENSE](LICENSE): GPL テンプレートの著作権プレースホルダを、著者名に置換
+
 ## v0.0.6: 2026-12-18
 
 ### Fixed

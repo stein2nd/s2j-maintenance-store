@@ -4,6 +4,12 @@
 
 ## unreleased
 
+## v0.0.9: 2026-12-31
+
+### Changed
+
+* `package.json` / `package-lock.json`: devDependency `@s2j/docs-linter` **^1.0.40** → **^1.0.44** (`lint:docs` / textlint チェーン更新。公開 Swift API は変更なし)
+
 ## v0.0.8: 2026-12-20
 
 ### Added
